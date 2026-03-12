@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tony Petro | Data-Driven Fitness for Tech Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --ink: #1a1a18;
+    --ink-soft: #3d3d3a;
+    --ink-muted: #7a7a72;
+    --accent: #d4522a;
+    --accent-light: #f0e8e3;
+    --accent-mid: #e8c4b4;
+    --gold: #c8a96e;
+    --border: #e8e4dc;
+    --shadow: rgba(26,26,24,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px var(--shadow); }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.88rem; font-weight: 500;
+    color: var(--ink-soft); text-decoration: none;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 1px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--accent); color: #fff;
+    padding: 0.55rem 1.4rem; border-radius: 4px;
+    font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #b8401a; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--ink); display: block; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--accent-mid) 0%, transparent 70%);
+    opacity: 0.35;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--accent-light);
+    padding: 0.35rem 0.8rem; border-radius: 2px;
+    margin-bottom: 1.4rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+  .hero-label::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -1.5px; color: var(--ink);
+    margin-bottom: 1.5rem;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+  .hero-title em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--ink-soft);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 2.4rem;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.7s ease 0.65s forwards;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: all 0.2s; display: inline-flex;
+    align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: #b8401a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,82,42,0.3); }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.02em;
+    border: 1.5px solid var(--border);
+    transition: all 0.2s; display: inline-flex;
+    align-items: center; gap: 0.5rem;
+  }
+  .btn-secondary:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+    opacity: 0; animation: fadeUp 0.7s ease 0.8s forwards;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.3rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px var(--shadow), 0 0 0 1px var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+  }
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--ink-muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .data-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+  }
+  .data-row:last-of-type { border-bottom: none; }
+  .data-label { font-size: 0.88rem; color: var(--ink-muted); }
+  .data-value { font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+  .data-value.positive { color: #2d8a3e; }
+  .data-value.accent { color: var(--accent); }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 1.2rem; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--gold)); width: 0; transition: width 1.5s ease 1s; }
+  .card-badge {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 0.72rem; font-weight: 600;
+    padding: 0.3rem 0.7rem; border-radius: 2px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .floating-chip {
+    position: absolute; bottom: -1rem; left: 2rem;
+    background: var(--ink); color: #fff;
+    padding: 0.8rem 1.2rem; border-radius: 8px;
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.85rem; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    white-space: nowrap;
+  }
+  .chip-icon { font-size: 1.1rem; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900; line-height: 1.1;
+    letter-spacing: -0.5px; color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+  .section-sub { font-size: 1.05rem; color: var(--ink-soft); max-width: 560px; line-height: 1.7; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img-box {
+    background: var(--accent-light);
+    border-radius: 12px; padding: 3rem;
+    text-align: center;
+    border: 1px solid var(--accent-mid);
+  }
+  .about-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem; font-weight: 900;
+    color: var(--accent); line-height: 1;
+    opacity: 0.2; margin-bottom: 1rem;
+  }
+  .about-name-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--ink);
+  }
+  .about-role { font-size: 0.85rem; color: var(--ink-muted); margin-top: 0.3rem; }
+  .about-corner {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--accent); color: #fff;
+    padding: 1.2rem; border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(212,82,42,0.3);
+  }
+  .about-corner-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; line-height: 1; }
+  .about-corner-txt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; margin-top: 0.2rem; }
+  .about-content p { color: var(--ink-soft); line-height: 1.8; margin-bottom: 1.2rem; }
+  .about-list { list-style: none; margin: 1.5rem 0 2rem; }
+  .about-list li {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    padding: 0.6rem 0; color: var(--ink-soft);
+    border-bottom: 1px solid var(--border); font-size: 0.95rem;
+  }
+  .about-list li::before { content: '→'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--cream); }
+  .process-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+  .process-header .section-sub { margin: 0 auto; }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .step-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+  }
+  .step-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px var(--shadow); }
+  .step-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .step-card:hover::after { transform: scaleX(1); }
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    letter-spacing: 0.1em; margin-bottom: 1.2rem;
+    background: var(--accent-light); display: inline-block;
+    padding: 0.25rem 0.6rem; border-radius: 2px;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 0.6rem; }
+  .step-text { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--ink); }
+  #services .section-label { color: var(--gold); }
+  #services .section-title { color: #fff; }
+  #services .section-sub { color: rgba(255,255,255,0.6); }
+  .services-header { margin-bottom: 3.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 2.2rem;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .service-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.8rem; }
+  .service-desc { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 1.5rem; }
+  .service-price {
+    font-family: 'DM Mono', monospace; font-size: 0.78rem;
+    color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .service-features { list-style: none; margin-top: 1rem; }
+  .service-features li {
+    font-size: 0.82rem; color: rgba(255,255,255,0.5);
+    padding: 0.3rem 0; display: flex; gap: 0.5rem; align-items: center;
+  }
+  .service-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+  .service-card.featured {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .service-card.featured .service-name,
+  .service-card.featured .service-desc,
+  .service-card.featured .service-features li { color: rgba(255,255,255,0.9); }
+  .service-card.featured .service-price { color: rgba(255,255,255,0.7); }
+  .service-card.featured .service-features li::before { color: #fff; }
+  .featured-badge {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: rgba(255,255,255,0.2); color: #fff;
+    font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.6rem;
+    border-radius: 2px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ── RESULTS ── */
+  #results { background: var(--white); }
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .result-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 2rem;
+    transition: all 0.25s;
+  }
+  .result-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow); }
+  .result-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; }
+  .result-person { }
+  .result-name { font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+  .result-role { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.2rem; font-family: 'DM Mono', monospace; }
+  .result-stat {
+    text-align: right;
+  }
+  .result-stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .result-stat-lbl { font-size: 0.7rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .result-quote { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; font-style: italic; }
+  .result-quote::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent-mid); line-height: 0; vertical-align: -0.5rem; margin-right: 0.3rem; }
+  .result-duration {
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);
+    font-size: 0.78rem; color: var(--ink-muted);
+    font-family: 'DM Mono', monospace; display: flex; align-items: center; gap: 0.4rem;
+  }
+  .result-duration::before { content: '◷'; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--cream); }
+  .testi-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem; }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .testi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 2rem;
+    transition: all 0.25s;
+  }
+  .testi-card:hover { box-shadow: 0 10px 30px var(--shadow); transform: translateY(-3px); }
+  .testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-text { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.75; font-style: italic; margin-bottom: 1.5rem; }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    color: var(--accent); font-size: 0.9rem; flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
+  .testi-handle { font-size: 0.75rem; color: var(--ink-muted); font-family: 'DM Mono', monospace; }
+
+  /* ── DATA SECTION ── */
+  #data-approach {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .data-visual { }
+  .data-panel {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .panel-header {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+  }
+  .panel-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .panel-title { font-size: 0.75rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .metric-row {
+    display: flex; justify-content: space-between;
+    padding: 0.6rem 0; font-size: 0.82rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-key { color: var(--ink-muted); }
+  .metric-val { color: var(--ink); font-weight: 500; }
+  .metric-val.up { color: #2d8a3e; }
+  .metric-val.accent { color: var(--accent); }
+  .chart-bars { display: flex; align-items: flex-end; gap: 0.5rem; height: 80px; margin-top: 1.5rem; }
+  .bar {
+    flex: 1; background: var(--accent-light);
+    border-radius: 3px 3px 0 0;
+    position: relative; transition: height 1s ease;
+  }
+  .bar.active { background: var(--accent); }
+  .data-content p { color: var(--ink-soft); line-height: 1.8; margin-bottom: 1.2rem; }
+  .data-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .pillar {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.2rem;
+  }
+  .pillar-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .pillar-title { font-weight: 600; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .pillar-text { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.6; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--cream); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .faq-item:hover { box-shadow: 0 4px 16px var(--shadow); }
+  .faq-q {
+    padding: 1.4rem 1.5rem;
+    font-weight: 600; color: var(--ink); font-size: 0.93rem;
+    cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; gap: 1rem; user-select: none;
+  }
+  .faq-q .faq-icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent-light); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; transition: transform 0.3s;
+    font-weight: 400;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+    padding: 0 1.5rem;
+    font-size: 0.88rem; color: var(--ink-soft); line-height: 1.75;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.4rem; }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--ink);
+    text-align: center;
+    padding: 120px 5%;
+    position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,82,42,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-label { color: var(--gold); margin-bottom: 1.5rem; }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 900; color: #fff;
+    line-height: 1.1; letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+  }
+  .cta-title em { font-style: normal; color: var(--accent); }
+  .cta-sub { font-size: 1.05rem; color: rgba(255,255,255,0.55); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .cta-form { display: flex; gap: 0.8rem; max-width: 420px; margin: 0 auto 1.5rem; flex-wrap: wrap; justify-content: center; }
+  .cta-input {
+    flex: 1; min-width: 200px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15); color: #fff;
+    padding: 0.85rem 1.2rem; border-radius: 4px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .cta-input::placeholder { color: rgba(255,255,255,0.35); }
+  .cta-input:focus { border-color: var(--accent); }
+  .cta-disclaimer { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 0.8rem; }
+  .cta-links { display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; }
+  .cta-link {
+    color: rgba(255,255,255,0.4); font-size: 0.85rem;
+    text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .cta-link:hover { color: rgba(255,255,255,0.8); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111110;
+    padding: 3rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 900; color: #fff; text-decoration: none;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+  .footer-socials { display: flex; gap: 1.2rem; }
+  .footer-socials a {
+    width: 36px; height: 36px; border-radius: 6px;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.4); text-decoration: none;
+    font-size: 0.85rem; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .footer-socials a:hover { background: var(--accent); color: #fff; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    #hero { grid-template-columns: 1fr; padding-top: 120px; }
+    .hero-visual { display: none; }
+    .about-grid, .data-grid { grid-template-columns: 1fr; }
+    .about-img-wrap { display: none; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .data-pillars { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    background: var(--ink); color: #fff;
+    padding: 1rem 1.5rem; border-radius: 8px;
+    font-size: 0.88rem; display: flex; align-items: center; gap: 0.7rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.4s ease;
+    border-left: 3px solid var(--accent);
+    max-width: 300px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Tony<span>.</span>Petro</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#services">Coaching</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">DM "DATA" →</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-label">Data-Driven Fitness Coach</div>
+    <h1 class="hero-title">
+      Transform Your Body.<br>
+      Like You <em>Ship Code</em>.
+    </h1>
+    <p class="hero-sub">
+      I help tech professionals build lean, engineered physiques using data — not guesswork. If you track sprints and OKRs, you can track your way to the best shape of your life.
+    </p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-primary">Start Your Transformation ↗</a>
+      <a href="#results" class="btn-secondary">See Results</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Lbs Lost by Clients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Data-Based Method</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1:1</div>
+        <div class="stat-label">Personal Coaching</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="card-badge">Live Dashboard</div>
+      <div class="card-tag">// client_progress.json</div>
+      <div class="data-row">
+        <span class="data-label">Starting Weight</span>
+        <span class="data-value">218 lbs</span>
+      </div>
+      <div class="data-row">
+        <span class="data-label">Current Weight</span>
+        <span class="data-value positive">168 lbs ↓</span>
+      </div>
+      <div class="data-row">
+        <span class="data-label">Body Fat %</span>
+        <span class="data-value positive">24% → 13% ↓</span>
+      </div>
+      <div class="data-row">
+        <span class="data-label">Weeks in Program</span>
+        <span class="data-value accent">16 weeks</span>
+      </div>
+      <div class="data-row">
+        <span class="data-label">Adherence Score</span>
+        <span class="data-value positive">94% ✓</span>
+      </div>
+      <div style="margin-top:1.2rem;">
+        <div style="font-size:0.75rem;color:var(--ink-muted);margin-bottom:0.5rem;font-family:'DM Mono',monospace;">PROGRESS</div>
+        <div class="progress-bar"><div class="progress-fill" id="heroProgress"></div></div>
+      </div>
+    </div>
+    <div class="floating-chip">
+      <span class="chip-icon">🔥</span>
+      <span>50 lbs lost — 16 weeks</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-box">
+        <div class="about-initials">AP</div>
+        <div class="about-name-tag">Anthony Petrongolo</div>
+        <div class="about-role">Fitness Coach · Tech Professional</div>
+      </div>
+      <div class="about-corner">
+        <div class="about-corner-num">378</div>
+        <div class="about-corner-txt">Posts &amp; Videos</div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-label">About Tony</div>
+      <h2 class="section-title">I Was the Overweight Engineer. Now I'm Not.</h2>
+      <p>I know what it's like to sit at a desk 10 hours a day, eat whatever's quick, and watch the scale creep up. I've been there. I used the same data-driven thinking I apply to tech — and lost 50+ lbs.</p>
+      <p>Now I help other tech professionals do the same. No crash diets. No unsustainable programs. Just clean data, consistent execution, and a system that works around your schedule.</p>
+      <ul class="about-list">
+        <li>Specialized in body recomposition for desk-bound professionals</li>
+        <li>Evidence-based nutrition &amp; training protocols</li>
+        <li>Tracked, measurable results — no bro-science</li>
+        <li>Built for people who work 40-60 hours per week</li>
+      </ul>
+      <a href="#cta" class="btn-primary">Work With Tony ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header reveal">
+    <div class="section-label">The Method</div>
+    <h2 class="section-title">Engineering Your Physique</h2>
+    <p class="section-sub">Four precise phases — just like a well-run sprint. Each step is measured, tracked, and optimized in real time.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num">01 / ASSESS</div>
+      <div class="step-icon">📊</div>
+      <div class="step-title">Data Intake &amp; Baseline</div>
+      <p class="step-text">We start with the numbers — weight, body composition, TDEE, lifestyle patterns, and stress load. No guessing, ever.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02 / DESIGN</div>
+      <div class="step-icon">⚙️</div>
+      <div class="step-title">Custom Protocol Build</div>
+      <p class="step-text">Your nutrition and training plan is engineered around your schedule, food preferences, and realistic output capacity.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03 / EXECUTE</div>
+      <div class="step-icon">🚀</div>
+      <div class="step-title">Weekly Check-ins &amp; Adjust</div>
+      <p class="step-text">Weekly weigh-ins, biofeedback, and data review. The plan evolves with you — not against you.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">04 / MAINTAIN</div>
+      <div class="step-icon">🎯</div>
+      <div class="step-title">Sustainable Systems</div>
+      <p class="step-text">Exit with a maintenance framework so the results don't disappear when coaching ends. Built to last.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">Coaching Options</div>
+    <h2 class="section-title">Pick Your Plan</h2>
+    <p class="section-sub">Every option is fully personalized. No cookie-cutter programs.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">📋</div>
+      <div class="service-name">Blueprint Only</div>
+      <p class="service-desc">A custom nutrition &amp; training plan built around your data, schedule, and goals. No check-ins.</p>
+      <div class="service-price">One-Time · Ask for Pricing</div>
+      <ul class="service-features">
+        <li>Custom macro targets</li>
+        <li>8-week training program</li>
+        <li>Full meal framework</li>
+        <li>Onboarding call</li>
+      </ul>
+    </div>
+    <div class="service-card featured reveal">
+      <div class="featured-badge">Most Popular</div>
+      <div class="service-icon">🔬</div>
+      <div class="service-name">1:1 Data Coaching</div>
+      <p class="service-desc">Full-service coaching with weekly check-ins, data reviews, and real-time plan adjustments. The full system.</p>
+      <div class="service-price">Monthly · DM "DATA" to Apply</div>
+      <ul class="service-features">
+        <li>Weekly data check-ins</li>
+        <li>Ongoing plan adjustments</li>
+        <li>Direct messaging support</li>
+        <li>Nutrition + training + mindset</li>
+        <li>Progress tracking dashboard</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎓</div>
+      <div class="service-name">Tech Pro Course</div>
+      <p class="service-desc">Self-paced digital course on how to lean down without sacrificing performance or productivity at work.</p>
+      <div class="service-price">Self-Paced · Coming Soon</div>
+      <ul class="service-features">
+        <li>Video curriculum</li>
+        <li>Calorie deficit framework</li>
+        <li>Desk-friendly training</li>
+        <li>Lifetime access</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="reveal">
+    <div class="section-label">Client Wins</div>
+    <h2 class="section-title">Real Numbers. Real People.</h2>
+    <p class="section-sub">Every transformation is tracked with data. No angles, no filters — just results.</p>
+  </div>
+  <div class="results-grid">
+    <div class="result-card reveal">
+      <div class="result-header">
+        <div class="result-person">
+          <div class="result-name">Software Engineer, 28</div>
+          <div class="result-role">SWE · Remote · NYC</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-num">−52</div>
+          <div class="result-stat-lbl">lbs lost</div>
+        </div>
+      </div>
+      <p class="result-quote">I'd tried everything. Tony's approach actually made sense — it felt like optimizing a system, not suffering through a diet.</p>
+      <div class="result-duration">20 weeks · 1:1 Coaching</div>
+    </div>
+    <div class="result-card reveal">
+      <div class="result-header">
+        <div class="result-person">
+          <div class="result-name">Product Manager, 34</div>
+          <div class="result-role">PM · Hybrid · Austin</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-num">−38</div>
+          <div class="result-stat-lbl">lbs lost</div>
+        </div>
+      </div>
+      <p class="result-quote">The weekly data check-ins kept me accountable without feeling like a chore. Lost 38 lbs while working 50-hour weeks.</p>
+      <div class="result-duration">16 weeks · 1:1 Coaching</div>
+    </div>
+    <div class="result-card reveal">
+      <div class="result-header">
+        <div class="result-person">
+          <div class="result-name">Data Analyst, 26</div>
+          <div class="result-role">Analytics · On-Site · Chicago</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-num">−27</div>
+          <div class="result-stat-lbl">lbs lost</div>
+        </div>
+      </div>
+      <p class="result-quote">As someone who lives in spreadsheets, tracking macros and progress data just clicked. Tony made it simple to stay consistent.</p>
+      <div class="result-duration">12 weeks · Blueprint + Check-ins</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header">
+    <div class="reveal">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">What Clients Say</h2>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Tony actually understands why diets fail for tech people. The data-first approach removed all the mental overhead. I just followed the system.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JK</div>
+        <div>
+          <div class="testi-name">James K.</div>
+          <div class="testi-handle">@instagram · Lost 44 lbs</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">I was skeptical a fitness coach could understand my lifestyle. Tony gets it. Meal timing around meetings, desk-friendly workouts — everything just worked.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div>
+          <div class="testi-name">Sarah R.</div>
+          <div class="testi-handle">@instagram · Lost 31 lbs</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">12 weeks in, down 27 lbs. No starvation. No 2-hour gym sessions. The system is genuinely engineered for people like us.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MP</div>
+        <div>
+          <div class="testi-name">Marcus P.</div>
+          <div class="testi-handle">@instagram · Lost 27 lbs</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Best investment I made this year. I finally understand how my body responds to food. Tony teaches you the framework, not just the answer.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AL</div>
+        <div>
+          <div class="testi-name">Aisha L.</div>
+          <div class="testi-handle">@instagram · Lost 22 lbs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA APPROACH -->
+<section id="data-approach">
+  <div class="data-grid">
+    <div class="data-visual reveal">
+      <div class="data-panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:#e74c3c;"></div>
+          <div class="panel-dot" style="background:#f39c12;margin-left:6px;"></div>
+          <div class="panel-dot" style="background:#2ecc71;margin-left:6px;"></div>
+          <div class="panel-title" style="margin-left:0.8rem;">weekly_report.log</div>
+        </div>
+        <div class="metric-row"><span class="metric-key">tdee_estimate</span><span class="metric-val">2,480 kcal</span></div>
+        <div class="metric-row"><span class="metric-key">target_intake</span><span class="metric-val accent">1,980 kcal</span></div>
+        <div class="metric-row"><span class="metric-key">weekly_deficit</span><span class="metric-val up">−3,500 kcal ✓</span></div>
+        <div class="metric-row"><span class="metric-key">protein_target</span><span class="metric-val">185g / day</span></div>
+        <div class="metric-row"><span class="metric-key">weight_trend</span><span class="metric-val up">−1.1 lbs / wk</span></div>
+        <div class="metric-row"><span class="metric-key">adherence</span><span class="metric-val up">91% → OPTIMAL</span></div>
+        <div class="chart-bars" id="chartBars">
+          <div class="bar" style="height:40%;"></div>
+          <div class="bar" style="height:55%;"></div>
+          <div class="bar" style="height:50%;"></div>
+          <div class="bar" style="height:65%;"></div>
+          <div class="bar" style="height:60%;"></div>
+          <div class="bar" style="height:75%;"></div>
+          <div class="bar active" style="height:82%;"></div>
+        </div>
+        <div style="text-align:center;font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-muted);margin-top:0.4rem;">7-week weight loss progression</div>
+      </div>
+    </div>
+    <div class="data-content reveal">
+      <div class="section-label">The System</div>
+      <h2 class="section-title">Why Data Beats Willpower. Every Time.</h2>
+      <p>Willpower runs out. Data doesn't lie. When you know your exact TDEE, your weekly deficit, and your adherence rate — the path forward is always clear.</p>
+      <p>Tech professionals understand feedback loops. I've built a coaching system around exactly that: input data, measure output, iterate. No mystery, no frustration.</p>
+      <div class="data-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">📉</div>
+          <div class="pillar-title">Calorie Tracking</div>
+          <p class="pillar-text">Precise targets, not guesses. Know exactly where you stand.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🏋️</div>
+          <div class="pillar-title">Progressive Overload</div>
+          <p class="pillar-text">Systematic strength training to preserve muscle while losing fat.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🔄</div>
+          <div class="pillar-title">Weekly Iteration</div>
+          <p class="pillar-text">Review, adjust, improve. Just like a good sprint retro.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">😴</div>
+          <div class="pillar-title">Recovery Protocol</div>
+          <p class="pillar-text">Sleep, stress, and steps all tracked and optimized.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div style="text-align:center;max-width:560px;margin:0 auto 3rem;" class="reveal">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">Do I need gym access to work with Tony? <span class="faq-icon">+</span></div>
+      <div class="faq-a">No. Programs are designed around your situation — home gym, commercial gym, or minimal equipment. The principles stay the same; only the tools change.</div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">How long until I see results? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Most clients see measurable progress within 2–3 weeks. Significant transformation (10+ lbs) typically occurs in the 8–16 week window depending on your consistency and starting point.</div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">I work 60-hour weeks. Can I still do this? <span class="faq-icon">+</span></div>
+      <div class="faq-a">This program was specifically built for high-output professionals. Workouts are 45 minutes or less. Nutrition is designed to be simple. If you can block 45 minutes, you qualify.</div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">What does the check-in process look like? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Weekly: you send weight, progress photos, and a short biofeedback form. I review the data, adjust the plan if needed, and send feedback — all within 24 hours.</div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">How is this different from an app or YouTube? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Apps give generic plans. YouTube gives information, not implementation. 1:1 coaching gives you a plan that adapts to your actual data every week — not a program built for someone else.</div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">How do I apply? <span class="faq-icon">+</span></div>
+      <div class="faq-a">DM Tony on Instagram with the word "DATA" to start a conversation. He reviews all applicants personally and only takes on clients he's confident he can help significantly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-label cta-label reveal">Ready to Start?</div>
+  <h2 class="cta-title reveal">Stop Guessing.<br>Start <em>Engineering</em>.</h2>
+  <p class="cta-sub reveal">DM "DATA" on Instagram and Tony will reach out within 24 hours to see if you're a good fit for 1:1 coaching.</p>
+  <div class="cta-form reveal">
+    <input class="cta-input" type="email" placeholder="Enter your email for updates" id="ctaEmail"/>
+    <button class="btn-primary" onclick="submitEmail()" style="border:none;cursor:pointer;white-space:nowrap;">Notify Me ↗</button>
+  </div>
+  <p class="cta-disclaimer reveal">No spam. Only transformation content and coaching updates.</p>
+  <div class="cta-links reveal">
+    <a href="https://instagram.com/tonyyypetro" class="cta-link" target="_blank">📸 Instagram</a>
+    <a href="#" class="cta-link">▶ YouTube</a>
+    <a href="#" class="cta-link">📧 Email Tony</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Tony<span>.</span>Petro</a>
+  <p class="footer-copy">© 2025 Anthony Petrongolo · All rights reserved · Transforming Tech Professionals</p>
+  <div class="footer-socials">
+    <a href="https://instagram.com/tonyyypetro" target="_blank">IG</a>
+    <a href="#" target="_blank">YT</a>
+    <a href="#" target="_blank">TK</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✓ &nbsp;You're on the list! Tony will be in touch.</div>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Hero progress bar
+  setTimeout(() => {
+    const el = document.getElementById('heroProgress');
+    if (el) el.style.width = '88%';
+  }, 800);
+
+  // FAQ toggle
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:1.5rem 5%;border-bottom:1px solid var(--border);gap:1rem;z-index:99;';
+    }
+  }
+
+  // Email submit
+  function submitEmail() {
+    const email = document.getElementById('ctaEmail').value;
+    if (!email || !email.includes('@')) {
+      alert('Please enter a valid email.');
+      return;
+    }
+    document.getElementById('ctaEmail').value = '';
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+        const links = document.querySelector('.nav-links');
+        if (links) links.style.display = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>
